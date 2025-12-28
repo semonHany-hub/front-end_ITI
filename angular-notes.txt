@@ -1,0 +1,60 @@
+//Angular
+/*the stages of developing angular: to run HTML file PHP and ASP were first used then AJAX and jquery,
+then first generation of frameworks (angular js and backbone), then angular 2 typescript, react and vue(second gen)*/
+//the current version of angular is 18
+//decorator design pattern start with "@"in typescript
+//the command "ng g c componentName"used to create the needed files for generating a component
+/*the binding connection is used to make the data in HTML file dynamic not static we export its value from typescript file inside the exported class of the component.
+the variable in the content of a tag put inside{{varName}},
+but if we want to bind a value of attribute we put the attribute into[] and make its value the variableName directly*/
+//[class.value]=true/false.     [style.property]=valueStoredInVar.    [newGeneratedAttribute]=valueStoredInVar.(in this case we use this property with a decorator before it (@input()) in another file) 
+//we use round brackets() for binding events
+//we use the dollar sign$ for passing the event to a function in angular
+/*when we use a variable from ts in html with{{...}} we use [(ngModel)]="varName" 
+instead of using a function on an event to change the value of this var accoording to the value of the target for example*/
+//the command ng g i interfaceName which is like type alian
+//the command ng g cl className
+//the command ng g P pipeName
+//ng new appName
+//npm i @angular/cli
+//ng serve == npm start
+//@for(item of items; track item.id) is an angular structural directive where item .id is a unique property
+//@empty{HTMLcode executed when a structure is empty}
+//@if(condition){executed HTML code}@elseif(condition){executedcode}@else{executedcode}
+//@switch(variable){@case (value){htmlcode}}
+//in case we don't put initial value to a variable in TS we put (!) before (:datatype)
+//there is a pipe called currency used to format a price nmber(price|currency:"EUR").
+//there are pipes(lowercase, uppercase,date(Date|date:"yy-mm-dd(parameter)") and hand-made pipes)
+//attribute directives e.g [ngClass]="{'value':condition to apply the value}", [ngStyle]="{'property':ternary operator condition to apply the value}"
+//ng g d directiveName to make hand-made directives
+//there is selector [attributeName]
+//the decorator @HostListener("eventName") on eventName(){} in angular used as addEventListener(){}in JS
+/*while using routing in SPA(single page application) we use the attribute routerLink instead of href, its value start with / and we must import RouterModule in the cpmponent we use anchors,
+we also use the attribut routerLinkActive with value used as class, when we use the value"/" to routerLink we use the attribute [routerLinkActiveOptions]="{'exact':true}"*/
+//constructor(private router: Router) it's a built-in service where (Router) is the serviceName this service has a method (navigate([the current router of the URL]))
+//there is a service called ActivatedRoute used to get a product by its id be following this path(router.snapshot.paramMap.get('id(attributeName)')) the returned value is the id of type string
+//while binding a URL to the attr routerLink we put it in the form of array '["/product-details", dynamicProduct.id]'
+//in the constructor of a class the access modifier(public, private(used inside the class only)) must be set to the property
+//we generate a class using the keyword new followed by the className or the keyword class
+//we can set an interface to a class using the syntax(class className implements interfaceName)
+//component lifecycle
+//there is a method in the class called ngOnInit(){} used to do actions after recieving properties using input()(run for once only on entering the page of the component) but it exist inside the interface OnInit which must be implemented to the constructor of this class
+//the method ngOnDestroy(){} used to do actions after exiting the page of the current component exist in interface OnDestroy
+//the method ngOnChanges(){} used to do actions after the value of the input properties changed exist in the interface OnChanges.
+//the constructor(){}used to inject services and can be used to set initial value to a property.
+//the website angular material and ng bootstrap have components and builtIn structures
+
+//the library RxJS is added to angular to support the observables 
+//we create observable by the syntax(new Observable((observer)=>{}))
+/*the observer has the method .next(data(string for example)), the method .complete(with no parameter){} and .error(Error){},but the observable has the method .subscribe(callback(data))=>{}(executed relatingly to next method)
+or {next:(data){}, error:(Error){}, complete:(){}})*/
+//the methods error and complete stop the subscription of the observable
+//we use the builtIn service HttpClient to get dynamic API and we provide it the app.config.ts file.
+//the service HttpClient has the methods(get(), put(), delete(), post() and patch())and the returned value of the  method get() is observable'
+//we can create dynamic API in json file and run it using json-server after installing it into the machine. be cautious that the value of id must be string and the word 'id' in lowerCase
+//if we want to choose a component with another value than id we use query string (?key=value) instead of (/idValue)
+//when we want to use services we create a service for each endpoint
+//while we post data to the backEnd its id set by default
+//we use the property ngModel in an input field in the form to handle the touching, validation and others but we must set a name with a value equal the name of the key exactly.
+// we use (ngSubmit)="binded function" in the tag of form
+//the attribute pattern="regex" used to set a regular expression to the input tag 

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body  onkeydown="countDown(event);">
+        <div id="counter-container"></div>
+        <style>
+            #counter-container {
+            border-radius: 50%;
+            padding: 20px;
+            margin-top: 10%;
+            margin-left: 40%;
+            text-align: center;
+            font-size: 100px;
+            background-color: rgb(11, 80, 136);
+            color: rgb(255, 255, 254);
+            height: 200px;
+            width: 200px;
+        }
+        </style>
+        
+        <img id="mov-game" src="../photos/shoes.png">
+        <style>
+            #mov-game {
+                position:absolute;
+                width: 300px;
+            }
+        </style>
+
+        <script>
+            let counter = 5;
+            const counterContainer = document.getElementById('counter-container');
+            counterContainer.textContent=counter;
+            function countDown(e)
+            {
+                if(counter>0&&e.key==="Enter")
+                {
+                    counter--;
+                    console.log(counter);
+                    
+                    counterContainer.textContent=counter;
+                }
+                else if(counter<=0)
+                clearInterval(returned);
+            }
+                var returned=setInterval(countDown, 2000);
+            //1
+
+                let movGame = document.getElementById('mov-game');
+                document.body.addEventListener("keydown", function (e)
+            {
+                let left_pos=getComputedStyle(movGame).left;
+                let top_pos=getComputedStyle(movGame).top;
+                let right_pos=getComputedStyle(movGame).right;
+                let bottom_pos=getComputedStyle(movGame).bottom;
+                console.log(parseInt(left_pos) + 10 , window.innerWidth-movGame.width);
+                // console.log(movGame.width);
+                
+                if(e.key==="ArrowRight")
+                {
+                    
+                    if(parseInt(left_pos) + 10 > window.innerWidth)
+                    {
+                        movGame.style.left=window.innerWidth+"px";
+                        // e.preventScroll();
+                    }
+                    else
+                        movGame.style.left = parseInt(left_pos) + 10 + 'px';
+                }
+                else if(e.key==="ArrowLeft")
+                {
+                    if(parseInt(left_pos) - 10 < 0)
+                        movGame.style.left=0+"px";
+                    else
+                    movGame.style.left = parseInt(left_pos) - 10 + 'px';
+                }
+                else if(e.key==="ArrowUp")
+                {   
+                    if(parseInt(top_pos) - 10 <0)
+                        movGame.style.top=0+"px";
+                    else
+                        movGame.style.top = parseInt(top_pos) - 10 + 'px';
+                }
+                else if(e.key==="ArrowDown")
+                {
+                    if(parseInt(top_pos) + 10 > window.height)
+                    {
+                        movGame.style.top=window.height+"px";
+                    }
+                    else
+                        movGame.style.top = parseInt(top_pos) + 10 + 'px';
+                }
+            })
+            //2
+        </script>
+
+    </body>
+</html>

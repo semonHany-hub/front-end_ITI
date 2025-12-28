@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+  <head></head>
+  <body>
+    <img onclick="counter++; timer()" src="../photos/likes.png" />
+    <div id="likes-container"></div>
+    <style>
+      #likes-container {
+        border-radius: 50%;
+        padding: 20px;
+        margin-top: 10%;
+        margin-left: 40%;
+        text-align: center;
+        font-size: 100px;
+        background-color: rgb(11, 80, 136);
+        color: rgb(255, 255, 254);
+        height: 200px;
+        width: 200px;
+      }
+
+      img {
+        margin-top: 10%;
+        margin-left: 40%;
+        height: 200px;
+        width: 200px;
+      }
+    </style>
+    <div
+      onmouseenter="mouseEnter()"
+      onmouseLeave="mouseLeave()"
+      id="clock-container"
+    ></div>
+    <style>
+      #clock-container {
+        margin-top: 100px;
+        border-radius: 20px;
+        width: 300px;
+        padding: 20px;
+        margin-left: 40%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 60px;
+        background-color: brown;
+        color: bisque;
+        height: 150px;
+        text-justify: "inter-word";
+      }
+    </style>
+    <h1>
+      Add your skills
+      <input type="text" />
+      <button onclick="addSkill()">+</button>
+    </h1>
+    <h1>your skills :</h1>
+    <div id="skills"></div>
+    <style>
+      input {
+        font-size: 25px;
+        border-radius: 10px;
+        border: 1px lightgrey solid;
+        padding: 5px;
+      }
+
+      #skills {
+        height: 100px;
+        border-radius: 10px;
+        border: 1px lightgrey solid;
+        padding: 15px;
+      }
+
+      .newSkill {
+        font-size: 30px;
+        display: inline-flex;
+        margin-right: 20px;
+        padding: 5px;
+        color: rgb(12, 27, 110);
+        background-color: rgba(163, 228, 228, 0.441);
+        border-radius: 10px;
+        border: 1px lightgrey solid;
+      }
+
+      button {
+        color: rgb(12, 27, 110);
+        font-size: 26px;
+        background-color: rgba(163, 228, 228, 0.441);
+        border-radius: 50%;
+        border: 1px lightgrey solid;
+        margin: 10px 10px;
+        width: 30px;
+        height: 30px;
+      }
+    </style>
+  <img id="img" width="50%" src="../photos/1.jpg">
+  <div class="SlideShow">
+      
+      <button onclick="slide_show()">SlideShow</button>
+      <button onclick="stop()">stop</button>
+      <button onclick="next()">Next</button>
+      <button onclick="previous()">Previous</button>
+  </div>
+    <style>    
+      button{
+          color: rgb(12, 27, 110);
+          font-size: 25px;
+          background-color: rgba(163, 228, 228, 0.441);
+          border-radius: 10px;
+          border: 1px lightgrey solid;
+          padding: 5px;
+          margin-left: 10px;
+          width:fit-content;
+      }
+      .SlideShow
+      {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 300px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+      #img:hover{
+          animation:zoomOut 3s;
+          transition:1s;
+      }
+      @keyframes zoomOut{
+        0% {transform: scale(1);}
+        100% {transform: scale(0.5);}
+      }
+    </style>
+    <form action="./seventh-day-greeting-page.html" method="get">
+      <input
+        type="text"
+        id="name"
+        name="user-name"
+        placeholder="Enter your name"
+      />
+      <input
+        type="email"
+        id="email"
+        name="user-email"
+        placeholder="Enter your email"
+      />
+      <input type="submit" value="Submit" />
+    </form>
+    <script>
+       let counter=0;
+       function timer()
+       {
+           var likesDiv=document.getElementById("likes-container");
+           likesDiv.textContent=counter;
+       }
+       //DOM 2
+
+      clock=new Date();
+      var clock_container=document.getElementById("clock-container");
+      clock_container.textContent=clock.toLocaleTimeString("en-US");
+      var returned;
+      function mouseEnter()
+      {
+       returned=setInterval(function(){
+        clock.setSeconds(clock.getSeconds()+1);
+        
+       clock_container.textContent=clock.toLocaleTimeString("en-US");
+      },1000);
+      }
+
+      function mouseLeave()
+      {
+       clearInterval(returned);
+      }
+      //DOM 3 Event
+
+      function addSkill()
+      {
+       var newSkill=document.querySelector("input").value;
+       var span=document.createElement("span");
+       span.textContent=newSkill;
+       span.className="newSkill";
+       let deletionButton=document.createElement("button");
+       deletionButton.textContent="X";
+       deletionButton.onclick=function(){span.remove();};
+       span.appendChild(deletionButton);
+       document.getElementById("skills").appendChild(span);
+      }
+      //DOM 4
+
+      let images_src=["../photos/1.jpg", "../photos/2.jpg", "../photos/3.jpg", "../photos/4.jpg"];
+      
+      function next()
+      {
+        if(images_src.indexOf(img.getAttribute("src"))!=images_src.length-1)
+        img.setAttribute("src",images_src[images_src.indexOf(img.getAttribute("src"))+1]);
+      }
+
+      function previous()
+      {
+        if(images_src.indexOf(img.getAttribute("src"))!=0)
+        img.setAttribute("src",images_src[images_src.indexOf(img.getAttribute("src"))-1]);
+      }
+
+      var s;
+      function slide_show()
+      {
+          s=setInterval(function (){
+          if(images_src.indexOf(img.getAttribute("src"))===images_src.length-1)
+            img.setAttribute("src",images_src[0]);
+          else
+            next();
+        },2000);
+      }
+
+      function stop()
+      {
+        clearInterval(s);
+      }
+      //DOM 5
+    </script>
+  </body>
+</html>

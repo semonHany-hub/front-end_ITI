@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            ul
+            {
+                list-style-type: none;
+                /* display:flex;
+                justify-content: center;
+                align-items: center; */
+                width: 500px;
+                height:50px;
+                background-color: #545252;
+                color:aliceblue;
+                padding:0 15px;
+                border-radius: 5px;
+                font-size: 30px;
+                margin:auto;
+            }
+            li
+            {
+                margin: 0 2px;
+                cursor: pointer;
+                padding:7px 30px;
+                display:inline-block;
+            }
+            li:hover
+            {
+                background-color: #118715;
+                color: black;
+                transition-property:color;
+                transition-duration: 2s;
+            }
+            nav
+            {
+                margin-bottom: 100px;
+            }
+            .gallery
+            {
+                margin-left:100px;
+            }
+            img:hover
+            {
+                transition:1s;
+                animation:zoomOut 3s;
+            }
+            @keyframes zoomOut
+            {
+                0% { transform: scale(1); }
+                100% { transform: scale(0.5); }
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <ul>
+                <li><i class="fa-solid fa-house"></i></li>
+                <li><i class="fa-solid fa-magnifying-glass"></i></li>
+                <li><i class="fa-solid fa-envelope"></i></li>
+                <li><i class="fa-solid fa-earth-asia"></i></li>
+                <li><i class="fa-regular fa-trash-can"></i></li>
+            </ul>
+        </nav>
+
+        <div class="gallery">
+            <img id="img1" width="300px" src="../photos/1.jpg">
+            <img id="img2" width="300px" src="../photos/2.jpg">
+            <img id="img3" width="300px" src="../photos/3.jpg">
+            <img id="img4" width="300px" src="../photos/4.jpg">
+        </div>
+
+        <script src="https://kit.fontawesome.com/7b2b2d6100.js" crossorigin="anonymous"></script>
+    </body>
+</html>

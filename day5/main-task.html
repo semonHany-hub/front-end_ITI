@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <script>
+            let grades=[];    let total_grade=0;
+            grades[0]=prompt("Please enter a subject grade");
+            total_grade+=Number(grades[0]);
+            for(let i=1;i<4;i++)
+                {
+                    grades[i]=prompt("Please enter another subject grade");
+                    total_grade+=Number(grades[i]);
+                }
+            console.log(grades);
+            console.log(total_grade);
+            //array 1
+
+            let students=["Noren", "Ahmed", "Shahd","Mohand" ];
+            students.sort();
+            Students(prompt("Please enter your name").toLowerCase())
+
+            function Students(student)
+            {
+              student=student[0].toUpperCase()+student.slice(1);
+              document.write(`you’re number ${students.indexOf(student)+1}<br>`);
+            }
+            //array 2
+
+            students.splice(0,1);
+            document.write(students);
+            //array 3
+
+            function Even(array)
+            {
+                let arr=[];
+                for(let i=0;i<array.length;i++)
+                {
+                    if(array[i]%2==0&&i%2==0)
+                        arr.push(array[i]);
+                }
+                return arr;
+            }
+            console.log(Even([2, 3, 4, 5, 6]));
+            //array 4
+
+            let numbers=["one","two","three","four","five","six","seven","eight","nine","ten"];
+            function Numbers(str)
+            {
+                return numbers.indexOf(str)+1;
+            }
+            console.log(Numbers(prompt("Please enter a number word between 1 and 10(inclusive)")));
+            //array 5
+
+            function randomization(array)
+            {
+                let arr=[];
+                // for(let i=1;i<array.length;i+=2)
+                // {
+                //     arr.push(array[i]);
+                // }
+                // for(let i=0; i<array.length; i+=2)
+                // {
+                //     arr.push(array[i]);
+                // }
+                // return arr;
+                while(array.length--)
+                {
+                    arr.push(array[math.floor(math.random()*array.length)]);
+                }
+            }
+            console.log(randomization([5,8,2,6,4,0,1,5,8]));
+            //array 6
+
+            function spliting(array, num)
+            {
+               let motherArr=[];
+               let eachArrLen=Math.floor(array.length/num);
+               n=num;
+               while(num--)
+               {
+                    var arr=[];
+                    for(let i=0; i<eachArrLen; i++)
+                    {
+                        arr.push(array[i]);
+                    }
+                    array.splice(0,eachArrLen);
+                    motherArr.push(arr);
+               }
+               for(let i=0; i<array.length; i++)
+                    {
+                        motherArr[n-1].push(array[i]);
+                    }
+               return motherArr;
+            }
+            console.log(spliting([1,2,3,4,5,6,7,8,9,10],3));
+            //array 7
+
+            function capitalization(str)
+            {
+               str=str[0].toUpperCase()+str.substring(1,str.length);
+               return str;
+            }
+            console.log(capitalization(prompt("enter a sentence to capitalize it's first letter")));
+            //string 1
+
+            function pluralization(str)
+            {
+                if(str.slice(-1).toLowerCase()=="s"||str.slice(-1)=="o"||str.slice(-1)=="x")
+                    return str+"es";
+                else if(str[str.length-1]=="y")
+                    return str.slice(0,-1)+"ies";
+                else
+                    return str+"s";
+            }
+            console.log(pluralization(prompt("enter a noun to pluralize it")));
+            //string 2
+
+            function countEchar(str)
+            {
+              let counter=0;
+              for(let i=0;i<str.length;i++)
+                {
+                    if(str[i]=="e"||str[i]=="E")
+                        counter++;
+                }
+              return counter;
+            }
+            console.log(countEchar(prompt("enter a string to count the number of 'e' or 'E'")));
+            //string 3
+
+            function palindrome(str)
+            {
+                let reversedStr=str.split("").reverse().join("");
+                if(reversedStr===str)return 1;
+                else return 0;
+            }
+            console.log(palindrome(prompt("enter a string to check if it's a palindrome or not")));
+            //string 4
+
+            function isJS(str)
+            {
+                if(str.slice(-2)=="js"||str.slice(-3)=="jsx")
+                return 1;
+                else return 0;
+            }
+            console.log(isJS(prompt("enter a file path to check if it's a JavaScript or JSX file")));
+            //string 5
+
+            function Nemo(str)
+            {
+                if(str.toLowerCase().includes("nemo"))
+                return 1;
+                else return 0;
+            }
+            console.log(Nemo(prompt("enter a sentence to check if it contains 'nemo'")));
+            //string 6
+        </script>
+    </body>
+</html>

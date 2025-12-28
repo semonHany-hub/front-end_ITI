@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sofadi+One&display=swap" rel="stylesheet">
+    <style>
+          @font-face
+      {
+        font-family:"semon";
+        src: url("./Protest_Guerrilla.zip");
+      }/*used to add a server font(installed into PC)*/
+
+      img[class="header"] 
+      {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin-top: 30px;
+      }
+      .semon
+      {
+        width:45%;
+        margin-left:50px;
+      }
+      header 
+      {
+        background-color: red;
+        color: aliceblue;
+        height: 210px;
+        /* display: flex;
+        gap:50px; */
+        padding: 5px 30px;
+        margin-top:30px;
+      }
+      body
+      {
+        width: 50%;
+        margin: auto;
+      }
+      .header
+      {
+        float:left; /*the width of elements taken this property must be determined*/
+      }
+      .clear
+      {
+        clear: both;
+      }
+      .center 
+      {
+        display: flex;
+        justify-content: space-between;
+      }
+      h3
+      {
+        background-color: red;
+        color: white;
+        font-family: "Sofadi One", system-ui;
+      }
+      footer
+      {
+        display: flex;
+        height: 30px;
+        margin-bottom:30px;
+      }
+      .red-foot {
+        background-color: red;
+        width: 33.3%;
+      }
+      .orange-foot {
+        background-color: orange;
+        width: 33.3%;
+      }
+      .blue-foot 
+      {
+        background-color: blue;
+        width: 33.3%;
+      }
+      .skills
+      {
+        border-radius:50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "semon", sans-serif;
+      }
+      #skills
+      {
+        display:flex;
+        justify-content: space-evenly;
+      }
+      #CP
+      {
+        border:10px solid;
+        border-color:red red red white;
+      }
+      #Java
+      {
+        border:10px solid;
+        border-color: white green green white;
+      }
+      #Python
+      {
+        border:10px solid;
+        border-color: white yellow yellow rgb(221, 255, 0);
+      }
+      #HTML
+      {
+        border:10px solid;
+        border-color: white blue blue white;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img class="header" src="../photos/first day's task personal image.jpg" />
+      <section class="header semon">
+        <h1>Semon Hany Adly</h1>
+        <p>Software Engineer</p>
+        <p>
+          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vero aperiam
+          quo culpa unde voluptatibus similique, perferendis ad tempore odio,
+          obcaecati dolor debitis. Beatae voluptatum voluptatem veritatis
+          laborum veniam, quos ipsam.
+        </p>
+      </section>
+    </header>
+    <div class="clear"></div>
+
+    <section class="center">
+      <aside>
+        <section class=".form">
+          <h2>Contact</h2>
+          <label><i class="fa-solid fa-house"></i></label>
+          <input class="address" /> <br />
+          <label><i class="fa-solid fa-phone-flip"></i></label>
+          <input class="tel" /> <br />
+          <label><i class="fa-solid fa-envelope"></i></label>
+          <input class="email" /> <br />
+          <label><i class="fa-solid fa-earth-asia"></i></label>
+          <input class="website" />
+        </section>
+        <section>
+          <h2>Languages</h2>
+          <label for="Germany">Germany</label>
+          <input type="range" class="Languages" id="Germany">
+          <label for="English">English</label>
+          <meter class="Languages" value="0.7"></meter><!--the default value of min is 0 and max is 1. the high represent the degree of danger(orange) but optimum is the degree of safty(green)-->
+          <label for="Spanish">Spanish</label>
+          <progress class="Languages" value="80" max="90" min="20"></progress>
+        </section>
+        <section class="Skills">
+          <h2>Skills</h2>
+          <div id="skills">
+            <div class="skills" id="CP">
+              <label for="CP">CP</label>
+            </div>
+            <div class="skills" id="Java">
+              <label for="Java">Java</label>
+            </div>
+            <div class="skills" id="Python">
+              <label for="Python">Python</label>
+            </div>
+            <div class="skills" id="HTML">
+              <label for="HTML">HTML</label>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2>Online Info</h2>
+          <p>
+            Facebook:
+            <a href="https://www.facebook.com/semon.hany.adly"
+              ><img width="50px" src="../photos/facebook.jfif"
+            /></a>
+          </p>
+          <p>
+            LinkedIn:
+            <a href="https://www.linkedin.com/in/semon-hany-adly-563657294/"
+              ><img width="50px" src="../photos/linkedin.jfif"
+            /></a>
+          </p>
+        </section>
+      </aside>
+
+      <aside>
+        <section>
+          <h3>Achievements</h3>
+          <h4>qualification to ACPC</h4>
+          <h4>Computer Science Degree</h4>
+          <h4>Bachelor's Degree</h4>
+        </section>
+        <section>
+          <h3>Education</h3>
+          <h4>South Valley University</h4>
+          <h4>Dishna High School</h4>
+          <h4>liverpool scolarship</h4>
+        </section>
+        <section>
+          <h3>Work Experience</h3>
+          <h4>trainee at NBE</h4>
+        </section>
+      </aside>
+    </section>
+
+    <footer>
+      <section class="red-foot">.</section>
+      <section class="orange-foot">.</section>
+      <section class="blue-foot">.</section>
+    </footer>
+
+    <script>
+      let address = document.querySelector(".address");
+      let tel = document.querySelector(".tel");
+      let email = document.querySelector(".email");
+      let website = document.querySelector(".website");
+
+      address.type = "text";
+      tel.type = "number";
+      email.type = "email";
+      website.type = "url";
+    </script>
+    <script src="https://kit.fontawesome.com/7b2b2d6100.js" crossorigin="anonymous"></script>
+  </body>
+</html>

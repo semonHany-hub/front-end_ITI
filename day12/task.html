@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            .person
+            {
+                width:5rem;
+                border-radius:50%;
+                margin-left: 1.5rem;
+            }
+            h3
+            {
+                display:inline-block;
+            }
+            .po
+            {
+                width:25rem;
+            }
+            button, span
+            {
+                background-color: rgb(84, 93, 130);
+                color:white;
+            }
+            button:hover
+            {
+                background-color:rgb(197, 188, 188);
+                color:black;
+            }
+            span:hover
+            {
+                background-color:rgb(197, 188, 188);
+                color:black;
+            }
+            .post
+            {
+                width: 55rem;
+                display:flex;
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+            .true
+            {
+                background-color: green;
+                color: aliceblue;
+            }
+            .false
+            {
+                background-color: red;
+                color: white;
+            }
+            ul
+            {
+                list-style-type: none;
+                padding: 0;
+                margin: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-around;
+                height:10rem;
+            }
+            nav
+            {
+                background-color: rgb(125, 141, 204);
+                color:aliceblue;
+                padding: 1rem;
+            }
+            .nav:hover
+            {
+                background-color: rgb(177, 177, 177);
+                color: black;
+            }
+            .nav
+            {
+                height:33%;
+            }
+            body
+            {
+                display:flex;
+                gap:2rem;
+                background-color: rgb(224, 231, 238);
+            }
+            main, section
+            {
+                background-color: aliceblue;
+                box-shadow: 0.3rem 0.3rem 0.3rem 0 gray;
+                padding:1rem;
+                margin: 1rem 0.3rem;
+            }
+            .holiday
+            {
+                display:flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding:1rem;
+            }
+            .friendRequest
+            {
+                padding-left:6rem;
+            }
+            @media (max-width:1100px)/*media query has break points to the various screen sizes*/
+            {
+                body
+                {
+                    flex-direction:column;
+                    align-items:center;
+                }
+                .post
+                {
+                    flex-direction: column;
+                    align-items: center;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <aside>
+            <section class="profile">
+                <h3>My Profile</h3>
+                <br>
+                <img class="person" src="../photos/avatar3.png">
+                <hr>
+                <ul>
+                    <li><i class="fa-solid fa-wand-magic-sparkles"></i>  Designer, UI</li>
+                    <li><i class="fa-solid fa-house"></i>  London, UK</li>
+                    <li><i class="fa-solid fa-cake-candles"></i>  April 1, 1988</li>
+                </ul>
+            </section>
+            
+            <nav>
+                <ul>
+                    <li class="nav"><i class="fa-solid fa-circle-notch"></i>  My Groups</li>
+                    <li class="nav"><i class="fa-regular fa-calendar-days"></i>  My Events</li>
+                    <li class="nav"><i class="fa-solid fa-people-group"></i>  My Photos</li>
+                </ul>
+            </nav>
+
+            <section>
+                <h3>interests</h3> <br>
+                <span>News</span>   <span>W3Schools</span>
+                <span>Games</span>  <span>Friends</span> 
+                <span>Food</span>   <span>Design</span> 
+                <span>Art</span>
+            </section>
+        </aside>
+
+        <main>
+            <img class="person" src="../photos/avatar2.png">
+            <h3>John Doe</h3>
+            <hr>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sint fugiat ratione unde autem ipsam vel magni, officia qui sequi, adipisci iure pariatur aperiam non corrupti.</p>
+            <div class="post">
+                <img class="po" src="../photos/lights.jpg">
+                <img class="po" src="../photos/nature.jpg">
+                <br>
+                <button><i class="fa-regular fa-thumbs-up"></i> Like</button>
+                <button><i class="fa-regular fa-comment"></i> Comment</button>
+            </div>
+        </main>
+
+        <aside>
+            <section class="holiday">
+                <h4>Upcoming Events:</h4>
+                <img width="300rem" src="../photos/forest.jpg">
+                <p style="font-size:2rem">Holiday</p>
+                <p>Friday 15:00</p>
+                <button style="background-color: gray;">info</button>
+            </section>
+
+            <section class="friendRequest">
+                <h4>Friend Request</h4>
+                <img width="100rem" src="../photos/avatar6.png">
+                <h4>John Doe</h4>
+                <button class="true"><i class="fa-solid fa-check"></i></button>
+                <button class="false"><i class="fa-solid fa-xmark"></i></button>
+            </section>
+
+            <section style="text-align:center">
+                <i class="fa-solid fa-bug" style="font-size:3rem"></i>
+            </section>
+        </aside>
+        <script src="https://kit.fontawesome.com/7b2b2d6100.js" crossorigin="anonymous"></script>
+    </body>
+</html>
+
+<!--the version of a program has three numbers(the main version. batch.?)-->
+<!--CDN is content delivery network used to deliver content between servers-->

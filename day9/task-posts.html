@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+                background-color: #18940a;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            select{
+                padding: 10px;
+                margin: 10px 0;
+                border-radius: 5px;
+                background-color: #e0f61b;
+                color: #087629;
+                font-size: 30px;
+                cursor: pointer;
+                box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+            }
+            .container
+            {
+                margin-bottom: 20px;
+                font-size: 20px;
+                background-color: #e4f65e;
+                padding: 20px;
+                border-radius: 5px;
+                box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+                width:300px;
+                color: #087629;
+                display: flex;
+                flex-direction: column;
+                gap:20px;
+            }
+            .branched
+            {
+                border: 2px solid #087629;
+                padding: 10px;
+                color: yellow;
+                font-size: 20px;
+                border-radius: 5px;
+                box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+                background-color:#087629;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>posts</h1>
+        <script>
+            var posts;
+            let xhr=new XMLHttpRequest();
+            xhr.open("GET", "https://jsonplaceholder.typicode.com/posts");
+            xhr.send();
+            xhr.addEventListener("readystatechange", function(){
+                if(xhr.readyState==4 && xhr.status==200)
+                {
+                    posts=JSON.parse(xhr.response);
+                    var posts_list=document.createElement("select");
+                    var users_list=document.createElement("select");
+                    for(let post of posts)
+                    {
+                        var post_option=document.createElement("option");
+                        post_option.textContent=post.title;
+                        posts_list.appendChild(post_option);
+                    }
+
+                    for(let i=1; i<=10; i++)
+                    {
+                        var user_option=document.createElement("option");
+                        user_option.textContent=i;
+                        users_list.appendChild(user_option);
+                    }
+
+                    posts_list.onchange=function(e){
+                        var bodyDiv=document.createElement("div");
+                        bodyDiv.textContent=posts.find(post=>post.title===e.currentTarget.value).body;
+                        bodyDiv.classList.add("container");
+                        document.body.appendChild(bodyDiv);
+                    };
+
+                    users_list.onchange=function(e){
+                        var postsDiv=document.createElement("div");
+                        postsDiv.classList.add("container");
+                        for(let post of posts)
+                        {
+                            if(post.userId===parseInt(e.currentTarget.value))
+                            {
+                                var postDiv=document.createElement("div");
+                                postDiv.classList.add("branched");
+                                postDiv.innerHTML=`<p>${post.title}</p>
+                                                    <p>${post.body}</p>`;
+                                postsDiv.appendChild(postDiv);
+                            }
+                        }
+                    //   var userPosts = posts.filter(post => post.userId === e.currentTarget.value);
+
+                    //   for(let post of userPosts)
+                    //   {
+                    //     var postDiv=document.createElement("div");
+                    //     postDiv.classList.add("branched");
+                    //     postDiv.innerHTML=`<p>${post.title}</p>
+                    //                        <p>${post.body}</p>`;
+                    //     postsDiv.appendChild(postDiv);
+                    //   }
+                         document.body.appendChild(postsDiv);
+                     };
+
+                    document.body.appendChild(posts_list);
+                    document.body.appendChild(users_list);
+                }
+            })
+
+  </script>
+</body>
+</html>

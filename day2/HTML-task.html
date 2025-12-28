@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    </head>
+    <body>
+        <h1>Registration Form</h1>
+        <form action="./second-day-branch.html" method="get">
+            <label>yourID</label>
+            <input type="hidden" name="userid">
+            <br>
+            <br>
+            <input placeholder="first name" name="userFN" required>
+            <br>
+            <br>
+            <input placeholder="last name" name="userLN" required>
+            <br>
+            <br>
+            <input placeholder="Email" type="email" name="userEmail" required>
+            <br>
+            <br>
+            <input placeholder="password" name="userPassword" type="password">
+            <br>
+            <br>
+            <input placeholder="repeat password" name="userRepeatedPass" type="password">
+            <br>
+            <br>
+            <label>yourImage</label>
+            <input type="file" name="image" accept="image/*">
+            <br>
+            <br>
+            <label>Gender</label>
+            <br>
+            <input type="radio" name="gender" value="male">
+            <label>Male</label>
+            <br>
+            <input type="radio" name="gender" value="female">
+            <label>Female</label>
+            <br>
+            <br>
+            <label>University</label>
+            <select name="yourUniversity">
+                <option value="SVU">SVU</option>
+                <option value="AUC">AUC</option>
+                <option value="ACU">ACU</option>
+                <option value="BUA">BUA</option>
+            </select>
+            <br>
+            <br>
+            <label>Hoppies</label>
+            <br>
+            <input type="checkbox" name="hoppy1" value="reading">
+            <label>reading</label>
+            <br>
+            <input type="checkbox" name="hoppy2" value="painting">
+            <label>painting</label>
+            <br>
+            <input type="checkbox" name="hoppy3" value="programming">
+            <label>programming</label>
+            <br>
+            <br>
+            <label>aboutYou</label>
+            <br>
+            <textarea name="aboutYou" rows="5" cols="30"></textarea>
+            <br>
+            <br>
+            <button>submit</button>
+            <button>reset</button>
+        </form>
+    </body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            .prods
+            {
+                display:flex;
+                flex-wrap:wrap;
+                justify-content:space-evenly;
+                gap:20px;
+                padding:20px;
+                background-color:black;
+                margin-bottom:20px;
+            }
+            .prod
+            {
+                color:azure;
+                width:400px;
+                background-color:rgb(99, 6, 71);
+                padding:30px;
+                border-radius:15px;
+            }
+            button
+            {
+                font-size:20px;
+                color:white;
+                background-color:rgb(21, 3, 40);
+                cursor:pointer;
+                border-radius: 10px;
+            }
+            body
+            {
+                color:white;
+                background-color: black;
+                display: flex;
+                flex-direction: column;
+                justify-content:center;
+                align-items:center;
+            }
+            input
+            {
+                font-size:20px;
+                width:20px;
+                background-color: rgb(11, 1, 8);
+                color:aliceblue
+            }
+            a
+            {
+                color: aliceblue;
+                text-decoration:none;
+            }
+            .btnsContainer
+            {
+                background-color:rgb(99, 6, 71) ;
+                padding:30px;
+                border-radius:15px;
+                display:flex;
+                flex-direction: column;
+                justify-content:space-between;
+                align-items:center;
+                gap:10px;
+            }
+            .cart
+            {
+                position:absolute;
+                top:0;
+                right:0;
+                background-color:rgb(99, 6, 71);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="prods">
+        </div>
+        <div class="btnsContainer">
+            <label style="font-size:20px;">product id</label>
+            <input>
+            <button onclick="displayProd()">display product</button>
+        </div>
+        <script>
+            let products;
+            let xhr=new XMLHttpRequest();
+            xhr.open("GET","https://fakestoreapi.com/products");
+            xhr.send();
+            xhr.addEventListener("readystatechange",function(){
+                if(xhr.readyState===4 && xhr.status===200)
+                {
+                    products=JSON.parse(xhr.response);
+                    products.forEach(product=>{
+                        let div=document.createElement("div");
+                        div.classList.add("prod");
+                        div.innerHTML=`<h2>${product.title}</h2>
+                                       <p>$${product.price}</p> 
+                                       <p>${product.description}</p>
+                                       <img width="200" src="../photos/${Math.round(product.rating.rate)} rate.png">
+                                       <img src="${product.image}" width="200" alt="${product.title}">`;
+                        let addBtn=document.createElement("button");
+                        addBtn.textContent="Add to cart";
+                        addBtn.onclick=function(){
+                            // document.cookie="product="+encodeURIComponent(JSON.stringify(product))+";";
+                            // let date=new Date();
+                            // date.setDate(date.getDate()+2);
+                            // document.cookie+="expires="+date.toUTCString()+";";
+                            let cart=localStorage.getItem("cart")?JSON.parse(localStorage.getItem("cart")):[];
+                            cart.push(product);
+                            localStorage.setItem("cart",JSON.stringify(cart));
+                        }
+                        div.appendChild(addBtn);
+                        document.querySelector(".prods").appendChild(div);
+                    });
+                }
+            })
+
+            function displayProd()
+            {
+                let input=document.querySelector("input");
+                console.log(input.value);
+                let prodDiv=document.createElement("div");
+                prodDiv.innerHTML=`<h2>${products[input.value-1].title}</h2>
+                                    <p>${products[input.value-1].price}</p>
+                                    <p>${products[input.value-1].description}</p>
+                                    <img src=${products[input.value-1].image} width="300" alt=${products[input.value-1].title}>`;
+                prodDiv.classList.add("prod");
+                document.body.appendChild(prodDiv);
+                
+                // let xhr=new XMLHttpRequest();
+                // xhr.open("GET","https://fakestoreapi.com/products/"+input.value);
+                // xhr.send();
+                // xhr.addEventListener("readystatechange", function(){
+                //     if(xhr.readyState==4 && xhr.status==200)
+                //     {
+                //         let product=JSON.parse(xhr.responce);
+                //         let prodDiv=document.createElement("div");
+                //             prodDiv.innerHTML=`<h2>${product.title}</h2>
+                //                                <p>${product.price}</p>
+                //                                <p>${product.description}</p>
+                //                                <img src=${product.image} alt=${product.title}>`;
+                //         document.body.appendChild(prodDiv);
+                //     }
+                // })
+            }
+
+           var cartBtn=document.createElement("button");
+           cartBtn.innerHTML=`<a href='./ninth-task-cart.htm'>🛒</a>`;
+           cartBtn.classList.add("cart");
+           document.body.appendChild(cartBtn);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,75 @@
+<!Doctype html>
+<html>
+    <head></head>
+    <body>
+        <script>
+            let variable=6;
+            console.log(variable);
+            variable=2;
+            console.log(variable);
+            //1
+
+            // const var=5;
+            // console.log(var);
+            // var=8;
+            // console.log(var);
+            //2
+
+            for(let i=0;i<10;i++)
+            {
+                console.log("the loop variable: "+i);
+            }
+            // console.log(i);
+            //3
+
+            traditional=(num1, num2)=> num1+num2;
+            traditional(8, 3);
+            //4
+
+            let firstName=prompt("please, enter your firstName");
+            let lastName=prompt("please, enter your lastName");
+            document.write(`Hello, ${true ? "ms" :"sas"} ${lastName}!`);//template literal
+            //5
+
+            function sum(a, b=5, c=20)
+            {
+                return a+b +c;
+            }
+            console.log(sum(5));
+            //6
+
+            let person={
+                name:"ahmed",
+                age:40,
+                city:"cairo",
+                anthorData: {
+                    name2: "ssss"
+                }
+            }
+
+            const {name2} = person.anthorData
+
+            // let arr=[person.name, person.age, person.city];
+            // console.log(...arr)//spread operator
+            let {name, age, city}=person;//destruction
+            console.log(name, age, city);
+            //7
+
+            let persons=["hany", "adly", "ayman"];
+            // let student1=persons[0];//traditional method
+            // let student2=persons[1];
+            // let student3=persons[2];
+            let[student1, student2, student3]=persons;//destruction
+            console.log(student1, student2, student3);
+            //8
+
+            function per({name, age})
+            {
+                console.log(name, age);
+            }
+            let user= {name:"semon", age:20}
+            per(user);
+            //9
+        </script>
+    </body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <script>
+            regEmail=new RegExp(/^[a-z][a-zA-Z._]*@(gmail|yahoo)\.com$/);//constructor creation
+            var email=prompt("enter your email");
+            if(regEmail.test(email))
+            {}
+            else alert("invalid email");
+
+            regMobile=/^(010|011|012|015)[0-9]{8}$/;//literal creation
+            var mobile=prompt("enter your mobile number");
+            if(regMobile.test(mobile))
+            {}
+            else alert("invalid mobile number");
+
+            regStr=/^[a-z ]+$/i//the flag(i) means ignore the case sensitive
+            var str="I'm semon"
+
+            var now=new Date();//return the the date of the execution time
+            var d=new Date(2020, 2, 19);//the parameters are ordered in (year, month, day)
+            console.log(now.getMinutes());
+            console.log(now.getDate());//return the day
+            //in Date object the monthes start from 0 to 11, days start from sunday(0) to saturday(6)
+            d.setFullYear(2024);
+            console.log(d);
+            console.log(now.toLocaleString("ar-eg")); //its parameter is a locale موقع
+            console.log(d.toUTCString()); //convert to the grenetch جرنتش timing
+
+            /*setTimeOut(callBackFunction(){}, timeInMilliseconds) used to execute the function after determined time for once
+            ,while setInterval(callBackFunction(){}, timeInMilliseconds) used to execute the function after determined time forever.
+            we can use clearInterval(returned value of the intended setInterval) to stop the setInterval execution*/
+       </script>
+    </body>
+</html>

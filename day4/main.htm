@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <script src="./forth-day-task.js"></script>
+    </head>
+    <body>
+        <button onclick="for(let i=1;i<=20;i++) if(i%2==0) console.log(`i'm Even`); else console.log(i);">click here</button>
+        <!--6-->
+    <script>
+// let button=document.getElementsByTagName("button")[0];
+// let counter=0;
+// button.addEventListener("click", function(){
+//     counter++;
+//     if(counter%2==0) console.log("i'm Even");
+//     else console.log(counter);
+// });
+//6
+
+function exchangeEgyPound(pounds, currencySymbol)
+{
+    switch(currencyType)
+    {
+        case "$":
+            console.log(Math.ceil(pounds/48.49)+currencySymbol);
+            break;
+        case "€":
+            console.log(Math.ceil(pounds/53.70)+currencySymbol);
+            break;
+        case "£":
+            console.log(Math.ceil(pounds/63.70)+currencySymbol);
+            break;
+        default:
+            console.log("this type isn't available to exchange");
+    }
+}
+//7
+
+function equalFunc(a,b,c)
+{
+    let counter = 0;
+    if(a==b)counter++;
+    if(a==c)counter++;
+    if(b==c)counter++;
+    return counter;
+}
+equalFunc(3,8,3);
+//8
+
+function isNumDigitEven(num)
+{
+    let strNum = num.toString();
+    if(strNum.length%2==0) return true;
+    else return false;
+}
+console.log(isNumDigitEven(prompt("enter a number")));
+//9
+
+heading=prompt("please, enter a message");
+for(let i=1;i<=6;i++)
+{
+    document.write(`<h${i}>${heading}</h${i}<br>`);
+}
+//10
+
+for(let i=1;i<=4;i++)
+{
+    for(let j=1;j<=i;j++)
+        {
+            console.log("*");
+        }
+        console.log("<br>");
+}
+//11
+
+function today_temperature(temp) 
+{
+  if(temp>="30") console.log("HOT");
+  else console.log("COLD");
+}
+
+today_temperature(prompt("please enter today’s temperature "));
+//12
+
+function expected_temperature(temp, actualFeel)
+{
+  if(temp<="30"&&actualFeel<="30"&&temp>="25"&&actualFeel>="25") console.log("normal");
+  else if(temp>"30"&&actualFeel>"30") console.log("Hot");
+  else if(temp<"25"&&actualFeel<"25") console.log("Cold");
+  else console.log("Ambiguous, can’t detect");
+}
+expected_temperature(prompt("please enter today’s temperature "), prompt("please enter your actual feel "));
+//13
+    </script>
+    </body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <button onclick="clearInterval(parameter);">stop</button>
+        <button onclick="counter=1; 
+        parameter= setInterval(function(){
+            console.log(counter);
+            if(counter==10) clearInterval(parameter);
+            counter++;
+        },2000);">restart</button>
+        <br>
+        
+        <button onclick="editInfo()">edit info</button>
+        <br>
+
+        <img onclick="count++;" src="../photos/programming.jpg" width="400">
+        <img onclick="count++;" src="../photos/avatar.webp" width="400">
+        <img onclick="count++;" src="../photos/shoes.png">
+        <img onclick="count++;" src="../photos/seventh src.jpeg">
+        <script>
+            var birthdate=new Date(2004, 11, 1);
+            let weekDays=[];
+            weekDays[0]="Sunday";
+            weekDays[1]="Monday";
+            weekDays[2]="Tuesday";
+            weekDays[3]="Wednesday";
+            weekDays[4]="Thursday";
+            weekDays[5]="Friday";
+            weekDays[6]="Saturday";
+            console.log(weekDays[birthdate.getDate()%7]);
+            //Date 1
+
+            var now=new Date();
+            now.setDate(now.getDate()+17);
+            if(weekDays[now.getDate()%7]=="friday"||weekDays[now.getDate()%7]=="Saturday")
+            {
+                console.log("it will be a holiday");
+            }
+            else
+            {
+                console.log("it will not be a holiday");
+            }
+            //Date 2
+
+            regMobile=new RegExp(/^(010|011|015)[0-9]{8}$/);
+            mobile=prompt("enter your mobile number");
+            if(regMobile.test(mobile))
+            {
+                console.log("valid mobile number");
+            }
+            else
+            {
+                console.log("invalid mobile number");
+            }
+
+            regEmail=/^[a-zA-Z][a-zA-Z0-9]*@[a-zA-Z0-9]*\.gov\.eg$/;
+            email=prompt("enter your email");
+            if(regEmail.test(email))
+            {
+                console.log("valid email");
+            }
+            else
+            {
+                console.log("invalid email");
+            }
+            //RegExp 3
+
+            function convertToHours(minutes)
+            {
+                return Math.floor(minutes/60);
+            }
+            console.log(convertToHours(150));
+            //Math 5
+            
+            function game(arr)
+            {
+                randomPlayer=arr[Math.floor(Math.random()*3)];
+                console.log("it's the turn of: "+randomPlayer);
+                arr.splice(arr.indexOf(randomPlayer),1);
+            }
+            game(["Ali","Mazen","Jon"]);
+            //Math 6
+
+            let counter=1;
+           parameter= setInterval(function(){
+                console.log(counter);
+                if(counter==10) clearInterval(parameter);
+                counter++;
+            },2000);
+            //window 7
+
+            count=0;
+            setTimeout(function(){
+                if(count<4) alert("game is over!");
+                else alert("you won!");
+            },20000);
+        //window 8
+
+        userInfo={};
+        
+        userInfo.name=prompt("enter your name");
+        userInfo.age=prompt("enter your age");
+        userInfo.track=prompt("enter your track");
+        function editInfo()
+        {
+            // document.write("choose the data you want to edit: <br>")
+            // for(let key in userInfo)
+            // {
+            //     document.write(`<input onclick="${userInfo[key]}=prompt("enter your new ${key}")" type="radio">`)
+            //     document.write(`<label >${key}</label><br>`)
+            // }
+            userInfo[prompt("enter the property you want to edit from (name, age, track)")]=prompt("now, enter the new value");
+            console.log(userInfo);
+        }
+        </script>
+     
+    </body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                background-color: #f2f2f2;
+            }
+
+            form {
+                width: 300px;
+                padding: 20px;
+                background-color: #fff;
+                border-radius: 5px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            }
+ 
+        </style>
+    </head>
+    <body>
+        <form action="./eighth-day-thanking.htm" onsubmit="prevent(event)">
+            <input onchange="na(event)" type="text" name="fullName" placeholder="your full name" required>
+            <br>
+            <input onchange="em(event)" type="email" placeholder="your email" required>
+            <br> 
+            <div>
+                <input onchange="password(event)" type="password" class="pass" placeholder="your password" required name="pass">
+                <br>
+                <input onchange="password(event)" type="password" class="repeated-pass" placeholder="repeat password" required name="repeatedPass">
+                <br>
+            </div>
+            <br>
+            <button type="submit">Submit</button>
+        </form>
+
+        <script>
+            let check=0;
+            function na(e)
+            {
+                console.log(e.target);
+               let regName=new RegExp(/^[a-zA-Z]{3,}$/);
+               if(!regName.test(e.currentTarget.value))
+               {
+                e.currentTarget.style.backgroundColor="yellow" ;
+                check++;
+               }
+               else
+               {
+                e.currentTarget.style.backgroundColor="white";
+                check=0;
+               }
+            }
+
+            // setInterval(name,2000);
+            function em(e)
+            {
+                console.log(e.target);
+               let regEmail=new RegExp(/^[a-zA-Z][a-zA-Z0-9]+@gmail\.com$/);
+               if(!regEmail.test(e.currentTarget.value))
+               {
+                e.currentTarget.style.backgroundColor="yellow";
+               }
+               else
+                e.currentTarget.style.backgroundColor="white";
+            }
+            // setInterval(email,2000);
+
+            let pass=document.getElementsByClassName("pass")[0];
+            let repeatedPass=document.getElementsByClassName("repeated-pass")[0];
+            let span=document.createElement("span");
+            document.querySelector("div").appendChild(span);
+            function password(e)
+            {
+                if(pass.value!==repeatedPass.value)
+                {
+                    span.textContent="password and repeat password should be the same!";
+                }
+                else
+                {
+                    span.textContent="";
+                }
+            }
+
+            let showPassBtn=document.createElement("button");
+            showPassBtn.textContent="🙈";
+            document.querySelector("div").appendChild(showPassBtn);
+            showPassBtn.onclick=function(){
+                var type= pass.type==="password" ? "text" : "password";
+                var icon= pass.type==="password"? "👁️" : "🙈"
+                // if(pass.type==="password")
+                // {
+                    pass.type= type;
+                    repeatedPass.type=type;
+                    showPassBtn.textContent=icon;
+                // }
+                // else
+                // {
+                //     pass.type="password";
+                //     repeatedPass.type="password";
+                //     showPassBtn.textContent="🙈";
+                // }
+            }
+
+            function prevent(e)
+            {
+                if(check)
+                e.preventDefault();
+            }
+        </script>
+    </body>
+</html>

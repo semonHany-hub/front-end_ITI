@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+
+        <script>
+            var urlSearch=new URLSearchParams(location.search);
+            name=urlSearch.get("user-name");
+            document.write("Hello "+name+"! <br>");
+            var email=urlSearch.get("user-email");
+            editedEmail=email.slice(0,12)+"@"+email.slice(15);
+            document.write("Your email is: "+editedEmail);
+
+            // console.log(location.search);
+            // var name=location.search.split("=")[1].split("&")[0];
+            // document.write("Hello"+name+"! <br>");
+            // var email=location.search.split("=")[2];
+            // editedEmail=email.slice(0,12)+"@"+email.slice(15);
+            // document.write("Your email is: "+editedEmail);
+            //location object
+        </script>
+    </body>
+</html>

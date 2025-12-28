@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            .prods
+            {
+                display:flex;
+                flex-wrap:wrap;
+                justify-content:space-evenly;
+                gap:20px;
+                padding:20px;
+                background-color:black;
+                margin-bottom:20px;
+            }
+            .prod
+            {
+                color:azure;
+                width:400px;
+                background-color:rgb(99, 6, 71);
+                padding:30px;
+                border-radius:15px;
+            }
+            button, span
+            {
+                font-size:20px;
+                color:white;
+                background-color:rgb(21, 3, 40);
+                cursor:pointer;
+                border-radius: 10px;
+            }
+            body
+            {
+                color:white;
+                background-color: black;
+                display: flex;
+                flex-direction: column;
+                justify-content:center;
+                align-items:center;
+            }
+            a
+            {
+                color: aliceblue;
+                text-decoration:none;
+            }
+            .goBackBtn, span
+            {
+                background-color: rgb(99, 6, 71);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="prods"></div>
+        <script>
+            let totalPrice=0;
+            // let cart=[];
+            // let jsonCart;
+            // let cookies=document.cookie.split(';');
+            // for(let i=0; i<cookies.length; i++)
+            // {
+            //     if(cookies[i].startsWith("product="))
+            //     {
+            //         jsonCart=cookies[i].split('=')[1];
+            //         cart.push(JSON.parse(decodeURIComponent(jsonCart)));
+            //     }
+            // }
+            let cart=localStorage.getItem('cart')?JSON.parse(localStorage.getItem('cart')):[];//array of prods
+            console.log(cart);
+            for(let product of cart)
+            {
+                div=document.createElement('div');
+                div.innerHTML=`<h2>${product.title}</h2>
+                               <p>${product.price}</p>
+                               <img width="200" src="${product.image}" alt="${product.title}">
+                               <button onclick="removeFromCart(${product.id})">Remove</button>`;
+                div.id=product.id;
+                div.className="prod";
+                document.querySelector('div').appendChild(div);
+                totalPrice+=product.price;
+            }
+            
+            function removeFromCart(id)
+            {
+                let cart=JSON.parse(localStorage.getItem('cart'));//array of prods
+                let intendedProduct=cart.find(product=>product.id===id);
+                cart.splice(cart.indexOf(intendedProduct),1);
+                document.getElementById(id).remove();
+                totalPrice-=intendedProduct.price;
+                let span=document.querySelector("span");
+                span.innerHTML="total price: "+totalPrice+"$";
+                localStorage.setItem('cart',JSON.stringify(cart));
+            }
+
+            localStorage.setItem('cart',JSON.stringify(cart));//save array of prods to local storage
+
+            var span=document.createElement("span");
+            span.innerHTML="total price: "+totalPrice+"$";
+            document.body.appendChild(span);
+
+            var goBackBtn=document.createElement("button");
+            goBackBtn.innerHTML="<a href='./ninth-day-task-fakestoreapi.htm'>Go Back</a>";
+            goBackBtn.className="goBackBtn";
+            document.body.appendChild(goBackBtn);
+        </script>
+    </body>
+</html>

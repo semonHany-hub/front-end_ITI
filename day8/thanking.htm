@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <h2></h2>
+        <a href="./eighth-day-task-form.htm">go back to form page</a>
+        <script>
+            let queryString=new URLSearchParams(location.search);
+            let fullName=queryString.get("fullName");
+            document.querySelector("h2").textContent="Thank you, "+fullName+" for registering in our website";
+        </script>
+    </body>
+</html>
